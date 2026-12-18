@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File đề kiểm tra – Đề 2 · Unit 4: Urbanisation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c0e; --ink: #f0ede6; --muted: #8a8780; --line: #222327; --card: #13141a;
+      --gold: #c9a84c; --green: #3db87a; --red: #e0645a;
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 2rem 1rem 4rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .box h2 { font-size: 1rem; color: var(--gold); margin-bottom: .5rem; }
+    .box ol { padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .box li { margin-bottom: .25rem; }
+    code { background: #1d1f27; padding: 1px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
+    #status { border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+    #status.ok { background: rgba(61,184,122,.1); border: 1px solid rgba(61,184,122,.35); color: var(--green); }
+    #status.err { background: rgba(224,100,90,.1); border: 1px solid rgba(224,100,90,.4); color: var(--red); }
+    #status ul { margin: .5rem 0 0 1.2rem; font-weight: 400; font-size: .92rem; }
+    .sec-title { margin: 1.6rem 0 .6rem; padding: .3rem .8rem; border-left: 3px solid var(--gold); color: var(--gold); font-weight: 600; }
+    .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .6rem; font-size: .93rem; }
+    .q .qt { margin-bottom: .4rem; }
+    .q .n { color: var(--gold); font-weight: 700; margin-right: .3rem; }
+    .q .o { color: var(--muted); padding-left: .6rem; }
+    .q .o.right { color: var(--green); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📄 File đề kiểm tra – Đề 2 · Unit 4: Urbanisation</h1>
+  <p class="sub">Đây là nơi duy nhất cần sửa khi muốn thay đề. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+
+  <div class="box">
+    <h2>Cách thay đề</h2>
+    <ol>
+      <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
+      <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Question 1." vào nội dung.</li>
+      <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
+      <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+
+<!-- ============================================================
+     KHỐI ĐỀ — CHỈ SỬA TRONG KHỐI NÀY
+     ============================================================ -->
+<script id="exam-data">
+const EXAM = {
+  // ---- Thông tin chung ----
+  subject: "Tiếng Anh",
+  grade: "Lớp 12",
+  topics: ["Unit 4 - Urbanisation"],
+  minutes: 60,           // thời gian làm trọn bộ đề (phút)
+  randomCount: 20,       // số câu mỗi lượt ở chế độ ngẫu nhiên
+  pickMax: 50,           // số câu tối đa ở chế độ tự chọn
+
+  // ---- Các phần thi ----
+  sections: [
+    { id: "I", label: "Phần I – Ngữ âm", hint: "", instruction: "I. Chọn từ có phần gạch chân phát âm khác với ba từ còn lại." },
+    { id: "II", label: "Phần II – Trọng âm", hint: "", instruction: "II. Chọn từ có vị trí trọng âm chính khác với ba từ còn lại." },
+    { id: "III", label: "Phần III – Tìm lỗi sai", hint: "", instruction: "III. Chọn phần gạch chân (A, B, C hoặc D) cần được sửa lại trong mỗi câu." },
+    { id: "IV", label: "Phần IV – Chuyển đổi câu", hint: "", instruction: "IV. Chọn câu gần nghĩa nhất với câu cho sẵn." },
+    { id: "V", label: "Phần V – Từ vựng & Cấu trúc", hint: "", instruction: "V. Chọn đáp án đúng nhất để hoàn thành mỗi câu." }
+  ],
+
+  // ---- Câu hỏi: số thứ tự tự đánh theo thứ tự ----
+  questions: [
+    // ===== PHẦN I – NGỮ ÂM =====
+    { sec: "I", q: "Phần gạch chân: \"o\" — chọn từ có phần gạch chân phát âm khác:", opts: ["concern", "affordable", "convenience", "colonise"], ans: "B" },
+    { sec: "I", q: "Phần gạch chân: \"h\" — chọn từ có phần gạch chân phát âm khác:", opts: ["vehicle", "housing", "neighbourhood", "high-rise"], ans: "A" },
+    { sec: "I", q: "Phần gạch chân: \"a\" — chọn từ có phần gạch chân phát âm khác:", opts: ["skyscraper", "expand", "sustainable", "space"], ans: "B" },
+    // ===== PHẦN II – TRỌNG ÂM =====
+    { sec: "II", q: "Chọn từ có trọng âm chính khác với ba từ còn lại:", opts: ["urban", "rural", "expand", "suburb"], ans: "C" },
+    { sec: "II", q: "Chọn từ có trọng âm chính khác với ba từ còn lại:", opts: ["housing", "migrate", "afford", "decrease"], ans: "A" },
+    { sec: "II", q: "Chọn từ có trọng âm chính khác với ba từ còn lại:", opts: ["urbanise", "convenience", "modernise", "resident"], ans: "B" },
+    // ===== PHẦN III – TÌM LỖI SAI =====
+    { sec: "III", q: "The more crowded the city becomes, the most difficult it is for commuters to travel during rush hour.", opts: ["more", "most", "for", "during"], ans: "B" },
+    { sec: "III", q: "Many young people have moved to big cities to seek better job opportunities since the new industrial zone has opened.", opts: ["have moved", "to seek", "since", "has opened"], ans: "D" },
+    { sec: "III", q: "This is the second time the local authority renovated the old wet market to improve hygiene and safety standards.", opts: ["second", "renovated", "to improve", "and"], ans: "B" },
+    { sec: "III", q: "Housing prices in urban areas are getting more and more expensively due to the rapid growth of the population.", opts: ["urban", "more and more", "expensively", "of"], ans: "C" },
+    { sec: "III", q: "Local residents are concerned of the lack of green spaces and recreational facilities in their neighbourhood.", opts: ["are", "of", "and", "their"], ans: "B" },
+    { sec: "III", q: "Rapid urbanisation has led in severe traffic congestion and air pollution in many developing countries.", opts: ["Rapid", "in", "and", "developing"], ans: "B" },
+    // ===== PHẦN IV – CHUYỂN ĐỔI CÂU =====
+    { sec: "IV", q: "Living in a high-rise apartment is a new experience for me.", opts: ["I used to live in a lot of high-rise apartments.", "I am used to living in a high-rise apartment.", "It is the first time I have lived in a high-rise apartment.", "I have been living in a high-rise apartment for many years."], ans: "C" },
+    { sec: "IV", q: "This is the first time I have seen such a highly urbanised city.", opts: ["The first highly urbanised city I saw was impressive.", "I had never visited such a highly urbanised city.", "My visit to the first highly urbanised city was impressive.", "I have never seen such a highly urbanised city before."], ans: "D" },
+    { sec: "IV", q: "The city council hasn't built any other pedestrian bridges this year.", opts: ["This is the only pedestrian bridge the city council has built this year.", "The city council doesn't build any other pedestrian bridges this year.", "This is the first pedestrian bridge the city council has built this year.", "The city council has built every pedestrian bridge this year."], ans: "A" },
+    { sec: "IV", q: "We have experienced severe urban flooding twice so far this year.", opts: ["This is the second time we had experienced severe urban flooding.", "This is the second time we have experienced severe urban flooding.", "This is the last time we have experienced severe urban flooding.", "We have never experienced any severe urban flooding since last year."], ans: "B" },
+    { sec: "IV", q: "The more rapidly a city expands, the more agricultural land will be lost to housing and infrastructure.", opts: ["Agricultural land loss is increased with how rapidly a city expands.", "When a city expands more rapidly, more agricultural land will be lost to housing and infrastructure.", "Although a city expands more rapidly, more agricultural land will be lost to housing and infrastructure.", "Rapid city expansion has resulted in more agricultural land loss."], ans: "B" },
+    { sec: "IV", q: "City authorities should upgrade public transport systems soon, or more and more residents will rely on private vehicles.", opts: ["The sooner city authorities upgrade public transport systems, the fewer residents will rely on private vehicles.", "Because more city authorities have upgraded public transport systems, fewer residents will rely on private vehicles soon.", "The less city authorities upgrade public transport systems, the fewer residents will rely on private vehicles.", "City authorities upgrade public transport systems so that fewer residents will rely on private vehicles."], ans: "A" },
+    // ===== PHẦN V – TỪ VỰNG & CẤU TRÚC =====
+    { sec: "V", q: "The ______ architecture of the city attracts tourists from all over the world.", opts: ["urban", "colonial", "reliable", "leisure"], ans: "B" },
+    { sec: "V", q: "The rising cost of ______ is a significant issue in major cities.", opts: ["housing", "leisure", "concern", "unemployment"], ans: "A" },
+    { sec: "V", q: "The city centre is filled with high-rise buildings that symbolise ______ and economic growth.", opts: ["rural life", "natural landscapes", "overcrowded streets", "urban development"], ans: "D" },
+    { sec: "V", q: "Many governments are trying to ______ rural areas to provide better living conditions for residents.", opts: ["urbanise", "reside", "traffic", "rush"], ans: "A" },
+    { sec: "V", q: "Life in urban areas is often more ______ than in the countryside due to advanced infrastructure and services.", opts: ["crowded", "inconvenient", "dynamic", "affordable"], ans: "C" },
+    { sec: "V", q: "Urbanisation has created numerous opportunities for ______ in industries like technology, construction, and finance.", opts: ["unemployment", "employment", "employer", "unemployed"], ans: "B" },
+    { sec: "V", q: "After only a month, my brother got bored at work and found his job ______ attractive.", opts: ["the least", "more or less", "more and more", "less and less"], ans: "D" },
+    { sec: "V", q: "The more people move to the big city, ______ pollution becomes.", opts: ["the more", "worse", "the worse", "the worst"], ans: "C" },
+    { sec: "V", q: "Many people find it difficult to ______ an apartment in the city due to the rising cost of rent.", opts: ["afford", "urbanise", "reside", "reduce"], ans: "A" },
+    { sec: "V", q: "New urban areas aim to provide residents with modern ______ such as schools, hospitals, and parks.", opts: ["facilities", "high-rises", "comforts", "expenses"], ans: "A" },
+    { sec: "V", q: "With the rapid pace of urbanisation, the demand for ______ jobs in cities has increased significantly.", opts: ["comfortable", "affordable", "high-paying", "convenient"], ans: "C" },
+    { sec: "V", q: "The faster new urban areas are built, ______ the quality of construction tends to be.", opts: ["the lower", "lower and lower", "the lowest", "more and more low"], ans: "A" },
+    { sec: "V", q: "______ buildings are being constructed to meet the demand for housing.", opts: ["Most", "Less and least", "More and more", "The most"], ans: "C" },
+    { sec: "V", q: "This is the second time I ______ this city. I have noticed a lot of changes here.", opts: ["have visited", "visit", "visited", "had visited"], ans: "A" },
+    { sec: "V", q: "Because traffic congestion during rush hour in rapidly growing cities is becoming increasingly severe, many commuters find it much faster to ______ by metro rather than driving their own cars.", opts: ["get around", "result in", "bring back", "settle in"], ans: "A" },
+    { sec: "V", q: "After moving to Ho Chi Minh City, many families take time to ______ and adjust to the fast-paced urban lifestyle.", opts: ["settle in", "get by", "get over", "move on"], ans: "A" },
+    { sec: "V", q: "Many rural workers struggle to adapt ______ the fast-paced lifestyle and competitive working environment in big cities.", opts: ["with", "to", "for", "on"], ans: "B" },
+    { sec: "V", q: "Rapid urbanisation without proper planning can result ______ the growth of slums with poor sanitation.", opts: ["from", "to", "on", "in"], ans: "D" },
+    { sec: "V", q: "During peak hours, major intersections in the city centre are often packed ______ motorbikes, cars, and buses.", opts: ["with", "of", "by", "in"], ans: "A" },
+    { sec: "V", q: "Living in a ______ populated city often means dealing with crowded streets, limited living space, and noisy neighbours.", opts: ["density", "dense", "densely", "densify"], ans: "C" },
+    { sec: "V", q: "High ______ rates among young adults remain a major social problem when the urban job market cannot absorb all newcomers.", opts: ["employment", "unemployment", "employer", "unemployed"], ans: "B" },
+    { sec: "V", q: "The gap between the rich and the poor in big cities has widened ______ over the last decade.", opts: ["significant", "significance", "signify", "significantly"], ans: "D" },
+    { sec: "V", q: "The new eco-city project aims to provide residents with a comfortable living environment and ______ energy sources.", opts: ["reliable", "reliability", "rely", "reliably"], ans: "A" },
+    { sec: "V", q: "Rapid ______ has transformed many quiet agricultural villages into bustling industrial towns within a few decades.", opts: ["urbanise", "urban", "urbanisation", "urbanised"], ans: "C" },
+    { sec: "V", q: "In order to reduce traffic jams during ______ hour, companies are encouraged to offer flexible working schedules.", opts: ["high", "rush", "fast", "busy"], ans: "B" },
+    { sec: "V", q: "Ha Noi is ______ to millions of residents from all over the country who come to study and work.", opts: ["house", "place", "shelter", "home"], ans: "D" },
+    { sec: "V", q: "Thousands of residents have ______ complaints about the noise and dust caused by the nearby construction site so far.", opts: ["made", "taken", "gained", "done"], ans: "A" },
+    { sec: "V", q: "Air pollution in the capital city has ______ a peak during the dry winter months.", opts: ["arrived", "climbed", "reached", "touched"], ans: "C" },
+    { sec: "V", q: "Access to modern healthcare and leisure ______ is one of the main pull factors attracting rural dwellers to cities.", opts: ["shortages", "facilities", "obstacles", "emissions"], ans: "B" },
+    { sec: "V", q: "A reliable public transport system can help ______ carbon emissions and ease road congestion in big cities.", opts: ["come up with", "look forward to", "cut down on", "put up with"], ans: "C" },
+    { sec: "V", q: "Many old wet markets in the city centre have been ______ to make room for modern shopping malls and office buildings.", opts: ["turned up", "put off", "looked after", "pulled down"], ans: "D" },
+    { sec: "V", q: "To solve the problem of urban waste, local authorities need to ______ practical recycling programmes for every residential area.", opts: ["carry out", "run out of", "get over", "take after"], ans: "A" },
+  ]
+};
+</script>
+<!-- ============================ HẾT KHỐI ĐỀ ============================ -->
+
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+
+  function send(msg) {
+    try { window.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showErrors(list) {
+    var s = document.getElementById('status');
+    s.className = 'err';
+    s.textContent = '✗ Đề chưa hợp lệ, cần sửa:';
+    var ul = el('ul');
+    list.forEach(function (m) { ul.appendChild(el('li', null, m)); });
+    s.appendChild(ul);
+  }
+
+  // Lỗi cú pháp (thiếu dấu phẩy, thiếu ngoặc...) làm khối EXAM không chạy được
+  if (typeof EXAM === 'undefined') {
+    var msg = 'File đề bị lỗi cú pháp (thường là thiếu dấu phẩy, thừa/thiếu ngoặc hoặc dấu nháy). ' +
+              'Bấm F12, chọn thẻ Console để xem dòng bị lỗi.';
+    showErrors([msg]);
+    if (inFrame) send({ type: 'exam-error', message: msg });
+    return;
+  }
+  if (typeof ExamLoader === 'undefined') {
+    showErrors(['Không tìm thấy file exam-loader.js cùng thư mục.']);
+    if (inFrame) send({ type: 'exam-error', message: 'Không tìm thấy file exam-loader.js cùng thư mục.' });
+    return;
+  }
+
+  // Khi được trang giao diện mở trong khung ẩn: gửi đề về cho trang đó
+  function sendExam() {
+    if (!send({ type: 'exam-data', exam: EXAM })) {
+      send({ type: 'exam-error', message: 'Không gửi được dữ liệu đề (đề chứa giá trị không phải chữ/số/danh sách).' });
+    }
+  }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'exam-request') sendExam();
+    });
+  }
+
+  // Khi mở trực tiếp: kiểm tra đề và hiện bản xem trước
+  var r = ExamLoader.normalize(EXAM);
+  if (r.errors.length) { showErrors(r.errors); return; }
+
+  var exam = r.exam;
+  var s = document.getElementById('status');
+  s.className = 'ok';
+  s.textContent = '✓ Đề hợp lệ: ' + exam.total + ' câu · ' + exam.sectionCount + ' phần · ' + exam.minutes + ' phút';
+
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (sec) {
+    var qs = exam.questions.filter(function (q) { return q.sec === sec.id; });
+    if (!qs.length) return;
+    preview.appendChild(el('div', 'sec-title', sec.instruction || sec.label));
+    qs.forEach(function (q) {
+      var card = el('div', 'q');
+      var t = el('div', 'qt');
+      t.appendChild(el('span', 'n', 'Q' + q.n));
+      t.appendChild(document.createTextNode(q.q || sec.hint || ''));
+      card.appendChild(t);
+      q.opts.forEach(function (o, i) {
+        var right = i === q.ans;
+        card.appendChild(el('div', 'o' + (right ? ' right' : ''), ExamLoader.LETTERS[i] + '. ' + o + (right ? '  ✓' : '')));
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

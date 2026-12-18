@@ -1,6 +1,7 @@
 /* ============================================================
    exam-loader.js — bộ nạp đề dùng chung cho mọi trang giao diện.
-   KHÔNG cần sửa file này khi thay đề: chỉ sửa "de-kiem-tra.html".
+   KHÔNG cần sửa file này khi thay nội dung đề: chỉ sửa "1.html" hoặc "2.html".
+   Thêm đề mới: đặt file 3.html rồi thêm một nhánh vào biến EXAM_FILE bên dưới.
 
    Cách hoạt động: trang giao diện mở file đề trong một khung ẩn,
    file đề gửi dữ liệu về qua postMessage, rồi bộ nạp kiểm tra và
@@ -11,7 +12,9 @@
 (function (global) {
   'use strict';
 
-  var EXAM_FILE = '1.html';   // tên file đề (cùng thư mục)
+  // Chọn đề theo tham số trên URL: ?de=2 -> 2.html, còn lại -> 1.html
+  var selectedExam = new URLSearchParams(global.location.search).get('de');
+  var EXAM_FILE = selectedExam === '2' ? '2.html' : '1.html';   // file đề (cùng thư mục)
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];
   var DEFAULT_RANDOM = 10;              // số câu của chế độ ngẫu nhiên
