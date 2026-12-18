@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File đề kiểm tra</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0c0e; --ink: #f0ede6; --muted: #8a8780; --line: #222327; --card: #13141a;
+      --gold: #c9a84c; --green: #3db87a; --red: #e0645a;
+    }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 2rem 1rem 4rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin-bottom: .3rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+    .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 1.2rem; }
+    .box h2 { font-size: 1rem; color: var(--gold); margin-bottom: .5rem; }
+    .box ol { padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .box li { margin-bottom: .25rem; }
+    code { background: #1d1f27; padding: 1px 6px; border-radius: 4px; font-size: .88em; color: var(--ink); }
+    #status { border-radius: 12px; padding: 1rem 1.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+    #status.ok { background: rgba(61,184,122,.1); border: 1px solid rgba(61,184,122,.35); color: var(--green); }
+    #status.err { background: rgba(224,100,90,.1); border: 1px solid rgba(224,100,90,.4); color: var(--red); }
+    #status ul { margin: .5rem 0 0 1.2rem; font-weight: 400; font-size: .92rem; }
+    .sec-title { margin: 1.6rem 0 .6rem; padding: .3rem .8rem; border-left: 3px solid var(--gold); color: var(--gold); font-weight: 600; }
+    .q { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; margin-bottom: .6rem; font-size: .93rem; }
+    .q .qt { margin-bottom: .4rem; }
+    .q .n { color: var(--gold); font-weight: 700; margin-right: .3rem; }
+    .q .o { color: var(--muted); padding-left: .6rem; }
+    .q .o.right { color: var(--green); font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>📄 File đề kiểm tra</h1>
+  <p class="sub">Đây là nơi duy nhất cần sửa khi muốn thay đề. Các trang khác chỉ lo giao diện và tự đọc đề từ file này.</p>
+
+  <div class="box">
+    <h2>Cách thay đề</h2>
+    <ol>
+      <li>Mở file này bằng trình soạn thảo, sửa khối <code>const EXAM = { ... }</code> ngay bên dưới.</li>
+      <li>Mỗi câu hỏi nằm trên một dòng; <code>ans</code> là chữ cái của đáp án đúng ("A", "B", "C" hoặc "D").</li>
+      <li>Số thứ tự câu tự đánh theo vị trí, không cần gõ "Question 1." vào nội dung.</li>
+      <li>Chỉ viết chữ thường, đừng chèn thẻ HTML hay ký tự &lt; &gt; vào nội dung.</li>
+      <li>Lưu file rồi mở lại trang này: ô bên dưới báo xanh là đề hợp lệ, báo đỏ sẽ chỉ rõ câu nào sai.</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+  <div id="preview"></div>
+</main>
+
+<!-- ============================================================
+     KHỐI ĐỀ — CHỈ SỬA TRONG KHỐI NÀY
+     ============================================================ -->
+<script id="exam-data">
+const EXAM = {
+  // ---- Thông tin chung (hiện ở trang chủ và đầu các trang làm bài) ----
+  subject: "Tiếng Anh",
+  grade: "Lớp 12",
+  topics: ["Unit 5 - The world of work"],
+  minutes: 45,           // thời gian làm trọn bộ đề (phút)
+  randomCount: 20,       // số câu mỗi lượt ở chế độ ngẫu nhiên
+  pickMax: 50,           // số câu tối đa ở chế độ tự chọn
+
+  // ---- Các phần thi ----
+  sections: [
+    { id: "I", label: "Phần I – Phát âm & Trọng âm", hint: "", instruction: "I. Questions 1-3: chọn từ có trọng âm chính khác. Questions 4-6: chọn từ có phần gạch chân phát âm khác."
+    },
+    { id: "II", label: "Phần II – Tìm lỗi sai", hint: "", instruction: "II. Chọn phần gạch chân (A, B, C hoặc D) cần được sửa lại trong mỗi câu."
+    },
+    { id: "III", label: "Phần III – Viết lại câu", hint: "", instruction: "III. Chọn câu gần nghĩa nhất với câu cho sẵn."
+    },
+    { id: "IV", label: "Phần IV – Từ vựng & Ngữ pháp", hint: "", instruction: "IV. Chọn đáp án đúng nhất để hoàn thành câu."
+    }
+],
+
+  // ---- Câu hỏi: mỗi câu một dòng, số thứ tự tự đánh theo thứ tự ----
+  questions: [
+    // ===== PHẦN I – PHÁT ÂM & TRỌNG ÂM =====
+    { sec: "I", q: "A. retire /B. apply /C. follow /D. employ", opts: ["retire", "apply", "follow", "employ"], ans: "C" },
+    { sec: "I", q: "A. bonus /B. reward /C. business /D. order", opts: ["bonus", "reward", "business", "order"], ans: "B" },
+    { sec: "I", q: "A. donation /B. customer /C. vacancy /D. factory", opts: ["donation", "customer", "vacancy", "factory"], ans: "A" },
+    { sec: "I", q: "A. wagE /B. vacancy /C. salary /D. application", opts: ["wage", "vacancy", "salary", "application"], ans: "C" },
+    { sec: "I", q: "A. shift /B. retire /C. submit /D. repetitive", opts: ["shift", "retire", "submit", "repetitive"], ans: "B" },
+    { sec: "I", q: "A. bonus /B. promote /C. overtime /D. job", opts: ["bonus", "promote", "overtime", "job"], ans: "D" },
+
+    // ===== PHẦN II – TÌM LỖI SAI =====
+    { sec: "II", q: "Though Tom was ill, he couldn’t take part in the final interview with the company director.", opts: ["Though", "was", "in", "with"], ans: "A" },
+    { sec: "II", q: "She has performed very well over the past few months, and as a result, she promoted to the head of her department.", opts: ["has performed", "as a result", "promoted", "the"], ans: "C" },
+    { sec: "II", q: "Mary found some information about the company that she can do better in the job interview.", opts: ["found", "about", "that", "better in"], ans: "C" },
+    { sec: "II", q: "Although Mai is busy with her studies, but she finds time for a part-time job to earn some money for her daily expenses.", opts: ["with", "but", "earn some", "money for her daily expenses"], ans: "B" },
+    { sec: "II", q: "As a restaurant server, she has to take orders, answer questions about the menu because wait on tables.", opts: ["has to", "orders,", "because", "wait on tables"], ans: "C" },
+    { sec: "II", q: "If you want to get hired, you mustn’t show you have the skills that are relevant to the job.", opts: ["to", "hired", "mustn’t", "that"], ans: "C" },
+
+    // ===== PHẦN III – VIẾT LẠI CÂU =====
+    { sec: "III", q: "Although the job is stressful, Lan enjoys doing it.", opts: ["Lan enjoys doing the job because it is stressful.", "Despite the stressful nature of the job, Lan enjoys doing it.", "The job is stressful, so Lan does not enjoy doing it.", "Lan enjoys doing the job because it is not stressful."], ans: "B" },
+    { sec: "III", q: "He did not have relevant qualifications, so he was not offered the job.", opts: ["He was not offered the job because he lacked relevant qualifications.", "Although he lacked relevant qualifications, he was offered the job.", "He was offered the job because of his qualifications.", "He lacked relevant qualifications, but he got the job."], ans: "A" },
+    { sec: "III", q: "You must submit your application before Friday, or you will miss the opportunity.", opts: ["If you submit your application before Friday, you will miss the opportunity.", "Although you submit your application before Friday, you will miss the opportunity.", "Unless you submit your application before Friday, you will miss the opportunity.", "Because you submit your application before Friday, you will miss the opportunity."], ans: "C" },
+    { sec: "III", q: "The job offers a good salary, but it involves working long hours.", opts: ["The job offers a good salary because it involves working long hours.", "The job involves working long hours, so it offers a good salary.", "The job offers a good salary and does not involve working long hours.", "Although the job offers a good salary, it involves working long hours."], ans: "D" },
+    { sec: "III", q: "She took a part-time job because she wanted to gain work experience.", opts: ["She took a part-time job to gain work experience.", "She took a part-time job despite having no interest in gaining experience.", "She gained work experience, so she gave up her part-time job.", "She did not want to gain experience, but she took a part-time job."], ans: "A" },
+    { sec: "III", q: "Because of his excellent performance, he received a bonus.", opts: ["Although he performed well, he did not receive a bonus.", "He received a bonus although he performed badly.", "He received a bonus because he performed excellently.", "He performed excellently because he had already received a bonus."], ans: "C" },
+
+    // ===== PHẦN IV – TỪ VỰNG & NGỮ PHÁP =====
+    { sec: "IV", q: "My father’s company currently _______ 50 workers in total.", opts: ["employee", "employer", "employs", "employment"], ans: "C" },
+    { sec: "IV", q: "Ms Smith devoted her entire life to social work because she found helping others deeply satisfying. She knew it was a _______ career.", opts: ["rewarding", "difficult", "relevant", "demanding"], ans: "A" },
+    { sec: "IV", q: "Each child had to ____ a short speech to the rest of the class.", opts: ["do", "carry out", "make", "take"], ans: "C" },
+    { sec: "IV", q: "Many companies offer benefits to their workers, such as bonuses and _______ working hours that allow them to choose when to start and finish work.", opts: ["flexible", "convenient", "competitive", "boring"], ans: "A" },
+    { sec: "IV", q: "I usually do _______ work to earn some pocket money during the summer holidays.", opts: ["casual", "formal", "permanent", "urgent"], ans: "A" },
+    { sec: "IV", q: "The company will offer _______ training for those who don’t have relevant experience.", opts: ["within-the-job", "in-the-job", "out-of-job", "on-the-job"], ans: "D" },
+    { sec: "IV", q: "There are still five teaching _______ in the language centre.", opts: ["employers", "vacancies", "applicants", "employees"], ans: "B" },
+    { sec: "IV", q: "If you are interested in the job, please write your _______ letter and send it to me.", opts: ["application", "apply", "applicant", "review"], ans: "A" },
+    { sec: "IV", q: "My father is a factory worker and he always works in _______.", opts: ["plans", "shifts", "systems", "demands"], ans: "B" },
+    { sec: "IV", q: "My sister spent her summer holiday _______ tables in the local restaurant.", opts: ["worked", "employing", "wait", "waiting on"], ans: "D" },
+    { sec: "IV", q: "The successful candidate must have the necessary _______ and at least two years of relevant experience.", opts: ["schedules", "qualifications", "benefits", "salaries"], ans: "B" },
+    { sec: "IV", q: "Working as a nurse can be very _______ because nurses often have to work long hours and deal with difficult situations.", opts: ["flexible", "relaxing", "convenient", "demanding"], ans: "D" },
+    { sec: "IV", q: "If you are interested in this position, you should _______ the job before the end of this month.", opts: ["look after", "apply for", "give up", "turn down"], ans: "B" },
+    { sec: "IV", q: "The workers are paid a daily _______ of $50 for their manual work.", opts: ["bonus", "benefit", "wage", "pension"], ans: "C" },
+    { sec: "IV", q: "The company offers a competitive _______ of $3,000 per month to successful candidates.", opts: ["shift", "salary", "vacancy", "qualification"], ans: "B" },
+    { sec: "IV", q: "All employees are expected to work _______ when necessary to meet tight deadlines.", opts: ["overtime", "experience", "occupation", "training"], ans: "A" },
+    { sec: "IV", q: "More than 100 _______ have submitted their CVs for the position of sales assistant.", opts: ["employers", "customers", "managers", "applicants"], ans: "D" },
+    { sec: "IV", q: "I knocked on the window to ____________ her attention.", opts: ["get", "pay", "take", "make"], ans: "A" },
+    { sec: "IV", q: "After working for the company for five years, she was offered a _______ to a higher position.", opts: ["promotion", "application", "retirement", "resignation"], ans: "A" },
+    { sec: "IV", q: "Before attending a job interview, you should prepare a _______ that includes your education, qualifications and work experience.", opts: ["contract", "timetable", "report", "CV"], ans: "D" },
+    { sec: "IV", q: "Health insurance and paid holidays are some of the _______ that the company provides in addition to employees’ salaries.", opts: ["duties", "benefits", "requirements", "responsibilities"], ans: "B" },
+    { sec: "IV", q: "Working as a shop assistant requires good _______ skills because you have to communicate with customers every day.", opts: ["technical", "practical", "communication", "computer"], ans: "C" },
+    { sec: "IV", q: "The job is not well-paid, _______ it will give you the opportunity to learn about the food industry.", opts: ["nor", "or", "but", "therefore"], ans: "C" },
+    { sec: "IV", q: "She decided to learn English _______ she would have a better chance of finding a job with a multinational company.", opts: ["although", "so that", "if", "while"], ans: "B" },
+    { sec: "IV", q: "_______ Mai starts looking for a job or she continues her education at a vocational school.", opts: ["Also", "Both", "Neither", "Either"], ans: "D" },
+    { sec: "IV", q: "_______ I was young, I wanted to be a doctor like my father.", opts: ["If", "When", "So", "Unless"], ans: "B" },
+    { sec: "IV", q: "Peter did not get the job _______ he had the relevant qualifications.", opts: ["because", "despite", "although", "because of"], ans: "C" },
+    { sec: "IV", q: "I want to change my job because it is neither interesting _______ demanding.", opts: ["if", "also", "or", "nor"], ans: "D" },
+    { sec: "IV", q: "All applicants can take part in the interview _______ the hiring manager can choose the most suitable one.", opts: ["because of", "so that", "due to", "in order to"], ans: "B" },
+    { sec: "IV", q: "As a flight attendant, you should have good communication skills _______ you’ll need to provide customers with clear information.", opts: ["as", "although", "if", "when"], ans: "A" },
+    { sec: "IV", q: "Mary wants to become an accountant _______ she wants to follow in her father’s footsteps.", opts: ["although", "despite", "because", "because of"], ans: "C" },
+    { sec: "IV", q: "Being a nurse is a very tiring job. _______, you don’t earn a high salary.", opts: ["On the other hand", "As a result", "Therefore", "Moreover"], ans: "D" },
+  ]
+};
+</script>
+<!-- ============================ HẾT KHỐI ĐỀ ============================ -->
+
+<script src="exam-loader.js"></script>
+<script>
+(function () {
+  var inFrame = window.parent !== window;
+
+  function send(msg) {
+    try { window.parent.postMessage(msg, '*'); return true; } catch (e) { return false; }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showErrors(list) {
+    var s = document.getElementById('status');
+    s.className = 'err';
+    s.textContent = '✗ Đề chưa hợp lệ, cần sửa:';
+    var ul = el('ul');
+    list.forEach(function (m) { ul.appendChild(el('li', null, m)); });
+    s.appendChild(ul);
+  }
+
+  // Lỗi cú pháp (thiếu dấu phẩy, thiếu ngoặc...) làm khối EXAM không chạy được
+  if (typeof EXAM === 'undefined') {
+    var msg = 'File đề bị lỗi cú pháp (thường là thiếu dấu phẩy, thừa/thiếu ngoặc hoặc dấu nháy). ' +
+              'Bấm F12, chọn thẻ Console để xem dòng bị lỗi.';
+    showErrors([msg]);
+    if (inFrame) send({ type: 'exam-error', message: msg });
+    return;
+  }
+  if (typeof ExamLoader === 'undefined') {
+    showErrors(['Không tìm thấy file exam-loader.js cùng thư mục.']);
+    if (inFrame) send({ type: 'exam-error', message: 'Không tìm thấy file exam-loader.js cùng thư mục.' });
+    return;
+  }
+
+  // Khi được trang giao diện mở trong khung ẩn: gửi đề về cho trang đó
+  function sendExam() {
+    if (!send({ type: 'exam-data', exam: EXAM })) {
+      send({ type: 'exam-error', message: 'Không gửi được dữ liệu đề (đề chứa giá trị không phải chữ/số/danh sách).' });
+    }
+  }
+  if (inFrame) {
+    sendExam();
+    window.addEventListener('message', function (ev) {
+      if (ev.data && ev.data.type === 'exam-request') sendExam();
+    });
+  }
+
+  // Khi mở trực tiếp: kiểm tra đề và hiện bản xem trước
+  var r = ExamLoader.normalize(EXAM);
+  if (r.errors.length) { showErrors(r.errors); return; }
+
+  var exam = r.exam;
+  var s = document.getElementById('status');
+  s.className = 'ok';
+  s.textContent = '✓ Đề hợp lệ: ' + exam.total + ' câu · ' + exam.sectionCount + ' phần · ' + exam.minutes + ' phút';
+
+  var preview = document.getElementById('preview');
+  exam.sections.forEach(function (sec) {
+    var qs = exam.questions.filter(function (q) { return q.sec === sec.id; });
+    if (!qs.length) return;
+    preview.appendChild(el('div', 'sec-title', sec.instruction || sec.label));
+    qs.forEach(function (q) {
+      var card = el('div', 'q');
+      var t = el('div', 'qt');
+      t.appendChild(el('span', 'n', 'Q' + q.n));
+      t.appendChild(document.createTextNode(q.q || sec.hint || ''));
+      card.appendChild(t);
+      q.opts.forEach(function (o, i) {
+        var right = i === q.ans;
+        card.appendChild(el('div', 'o' + (right ? ' right' : ''), ExamLoader.LETTERS[i] + '. ' + o + (right ? '  ✓' : '')));
+      });
+      preview.appendChild(card);
+    });
+  });
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

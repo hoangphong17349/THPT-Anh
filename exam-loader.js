@@ -11,7 +11,7 @@
 (function (global) {
   'use strict';
 
-  var EXAM_FILE = 'de-kiem-tra.html';   // tên file đề (cùng thư mục)
+  var EXAM_FILE = '1.html';   // tên file đề (cùng thư mục)
   var TIMEOUT_MS = 6000;
   var LETTERS = ['A', 'B', 'C', 'D'];
   var DEFAULT_RANDOM = 10;              // số câu của chế độ ngẫu nhiên
